@@ -425,3 +425,13 @@ main>section.quick{background:var(--panel);border-bottom:1px solid var(--line);p
   .btn{min-height:44px}
 }
 @media print{.tabbar,.sitenotice,.marker{display:none!important}}
+
+.essay-full h4{font:700 20px Fraunces,serif;margin:26px 0 6px;padding-top:12px;border-top:2px solid #efe9f7;color:var(--c,#2b1736)}
+.essay-full h5{font:700 15px 'Atkinson Hyperlegible',sans-serif;margin:18px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:#6b5a78}
+blockquote.aonote{margin:8px 0 14px;padding:10px 14px;border-left:4px solid #f0b429;background:#fff8e6;border-radius:0 8px 8px 0;font-size:15px}
+blockquote.aonote p{margin:4px 0}
+.verdict{background:#2b1736;color:#fff;padding:12px 14px;border-radius:8px}
+.verdict strong{color:#f0b429}
+.ecompare{margin-top:18px}
+.ecompare h4{font:700 18px Fraunces,serif;margin:0 0 8px}
+.etext.essay-full{column-count:1;max-width:72ch;font-size:16px;line-height:1.6}

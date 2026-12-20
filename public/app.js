@@ -10,7 +10,7 @@ const SUBJECTS = [
 const LIVE = !!window.GTS_LIVE; // true on the hosted site: membership comes from the server
 let BUY_URL = '';            // set by the server (/api/me) on the hosted site
 let ME = {member: false};
-const PAPER = {              // OCR: every question is one essay, marked for AO1 and AO2 together. mins = minutes per 100 marks.
+const PAPER = {              // OCR: every question is one essay, with separate levels for AO1 and AO2. mins = minutes per 100 marks.
   AS: {label: 'AS', mins: 125, mk: 30, per: 2, paper: '1 hour 15 minutes, two 30-mark essays', src: 'AS exam style'},
   AL: {label: 'A level', mins: 100, mk: 40, per: 3, paper: '2 hours, three 40-mark essays', src: 'A level exam style'}
 };
@@ -345,7 +345,7 @@ const FAQ = [
   ['What is free?', 'Every topic’s spec check, nutshell and key terms, a retrieval quiz for every theme, the glossary, the exam countdown, the question of the day, streaks, the essay builder and timed essay practice.'],
   ['What do members get?', 'Full notes for every topic, knowledge organisers, debate maps, indicative plans, model essays, the synoptic map, smart flashcards with spaced repetition, and the essay marker.'],
   ['Which course is it for?', 'OCR A level Religious Studies (H573) and AS (H173): Paper 1 Philosophy of religion, Paper 2 Religion and ethics, and Paper 3 Developments in Christian thought. It is an independent resource, not endorsed by OCR.'],
-  ['How is OCR different from other boards?', 'Each OCR question is a single essay, worth 40 marks at A level and 30 at AS, marked for knowledge (AO1) and evaluation (AO2) together. Evaluation carries more of the marks, so every topic here leads with the debates and how to judge them.'],
+  ['How is OCR different from other boards?', 'Each OCR question is a single essay, worth 40 marks at A level and 30 at AS, with one level for knowledge (AO1) and a separate level for evaluation (AO2). Evaluation carries more of the marks (24 of 40 at A level), so every topic here leads with the debates and how to judge them.'],
   ['Are the questions real OCR questions?', 'No. Every question, plan and quiz is newly written in the OCR style. Use your school\'s copies of past papers alongside it.'],
   ['Is it finished?', 'Every topic on all three papers now has full notes. Model essays are being written, and every quotation is being checked against its source before launch.'],
   ['Is my progress saved?', 'Your quiz scores, flashcards, essay drafts, tracker ratings, streaks and badges are saved in this browser on this device.'],
@@ -445,8 +445,8 @@ function viewPart(d, th, p) {
      ${qs.map(q => `<div class="exq"><p><span class="lvl ${q.level === 'A2' ? 'a2' : 'as'}">${esc(q.tag)}</span> <span class="src">${esc(q.src)}</span> <span class="m">${esc(q.marks)} marks</span></p><p class="qt">${esc(q.q)}</p>
        <div class="row">${pay ? `<details class="reveal"><summary>Show indicative plan</summary><div class="plan">${pay[q.i]}</div></details>` : '<span class="note-sm">Indicative plan in the full guide.</span>'}<button class="btn small" data-write="${q.id}">Write this answer</button></div></div>`).join('')}${pay ? '' : lockBox('Indicative plans')}`;
   } else if (p.kind === 'quiz') inner = viewRecall(p, pay);
-  else if (p.kind === 'answers') inner = `<p class="lead">Full answers to exam-style questions. Try the question yourself first, then compare.</p>` + p.items.map(e => { const b = pay && pay[e.id];
-      return `<div class="essay-n"><p><span class="lvl ${e.level === 'A2' ? 'a2' : 'as'}">${esc(e.tag)}</span> <span class="src">${esc(e.src)}</span></p><p class="qt" style="font-weight:700;font-size:17px">${esc(e.q)}</p>${b ? `<details class="reveal"><summary>Read the model answer</summary><div class="etext">${b.html}</div><div class="ecom">${b.notes}</div></details>` : (pay ? '<p class="note-sm">Model essay being written. It will appear here.</p>' : '<p class="note-sm">Model essay for members.</p>')}</div>`; }).join('') + (pay ? '' : lockBox('Model answers'));
+  else if (p.kind === 'answers') inner = `<p class="lead">Two answers to the same question for each topic: a Level 3 essay and a Level 6 essay, with notes on what each does well and badly. Plan the question yourself first, then compare.</p>` + p.items.map(e => { const b = pay && pay[e.id];
+      return `<div class="essay-n"><p><span class="lvl ${e.level === 'A2' ? 'a2' : 'as'}">${esc(e.tag)}</span> <span class="src">${esc(e.src)}</span></p><p class="qt" style="font-weight:700;font-size:17px">${esc(e.q)}</p>${b ? `<details class="reveal"><summary>Read the model essays</summary><div class="etext essay-full">${b.html}</div><div class="ecompare">${b.notes}</div></details>` : (pay ? '<p class="note-sm">Model essay being written. It will appear here.</p>' : '<p class="note-sm">Model essay for members.</p>')}</div>`; }).join('') + (pay ? '' : lockBox('Model answers'));
   return `<div style="--c:${th.colour}"><section class="phead"><p class="crumbs"><a href="#">Home</a> · <a href="#${d.id}-t${th.n}">${SUB(d.id).short} Theme ${th.n}: ${esc(th.title)}</a></p><h1>${esc(p.label)}</h1></section>
   <div class="pad"><div class="paper">${inner}</div><div class="parts">${th.parts.filter(x => x.id !== p.id).map(x => `<a href="#${x.id}">${esc(x.label)}<span>${partBlurb(x)}</span></a>`).join('')}</div></div></div>${foot()}`;
 }
@@ -1116,7 +1116,7 @@ document.addEventListener('keydown', e => { const g = e.target.closest?.('[data-
 /* ---------- essay marker (members; switched on at launch) ---------- */
 function markerBox(q) {
   if (!member()) return `<div class="marker"><h3>Essay marker</h3>${lockBox('The essay marker')}</div>`;
-  return `<div class="marker"><h3>Essay marker</h3><p>Get a likely level out of 6 and three targeted improvements for this essay, marked against the OCR levels for knowledge (AO1) and evaluation (AO2).</p>
+  return `<div class="marker"><h3>Essay marker</h3><p>Get a likely level out of 6 for knowledge (AO1) and for evaluation (AO2), plus three targeted improvements, using our own plain-English level descriptions.</p>
     <div class="btns"><button class="btn" data-es-mark="${q.id}">Mark my essay</button></div><div id="mark-out" role="status" aria-live="polite"></div></div>`;
 }
 function essayText(q) { const T = drafts[q.id]?.text || {}; return [T.intro, ...Object.keys(T).filter(k => /^p\d$/.test(k)).sort().map(k => T[k]), T.concl].filter(Boolean).join('\n\n'); }
