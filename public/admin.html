@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owner dashboard</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#eceef3;color:#15171c;margin:0;padding:30px 16px}
+main{max-width:720px;margin:auto;background:#fff;border-radius:14px;padding:24px}
+h1{margin:0 0 6px}h2{font-size:20px;margin:22px 0 4px}
+label{display:block;font-weight:700;margin:10px 0}
+input,textarea{display:block;width:100%;box-sizing:border-box;min-height:42px;border:1.5px solid #c8ccd6;border-radius:8px;padding:8px 10px;font:inherit;font-weight:400;margin-top:4px}
+textarea{min-height:70px}
+label.sw{display:flex;align-items:center;gap:10px;font-weight:700}label.sw input{width:22px;height:22px;min-height:0;margin:0}
+button{height:42px;border:0;border-radius:21px;padding:0 18px;font-weight:800;background:#2b1736;color:#fff;margin:6px 6px 0 0;cursor:pointer}
+button.save{background:#f0b429;color:#15171c}
+pre{background:#f4f5f8;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 4px;border-bottom:2px solid #e3e5eb}
+.tabs button{background:none;color:#3d4250;border-radius:8px 8px 0 0;margin:0}.tabs button[aria-selected=true]{background:#2b1736;color:#fff}
+.help{color:#5b6070;font-size:14px;font-weight:400;margin:2px 0 0;display:block}
+.card{border:1.5px solid #e3e5eb;border-radius:12px;padding:4px 16px 14px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}.stat{background:#f4f5f8;border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:26px}
+.msg{font-weight:700}.ok{color:#18794e}.bad{color:#b4232c}
+</style>
+</head>
+<body>
+<main>
+<h1>Owner dashboard</h1>
+<p class="help">Only for you: every action needs your admin key. Changes to settings show on the site within a minute, with no code change.</p>
+<label>Admin key<input id="key" type="password" autocomplete="current-password"></label>
+<div class="tabs" role="tablist">
+<button role="tab" data-tab="members" aria-selected="true" type="button">Members</button>
+<button role="tab" data-tab="settings" aria-selected="false" type="button">Site settings</button>
+<button role="tab" data-tab="stats" aria-selected="false" type="button">Stats</button>
+</div>
+
+<section id="tab-members">
+<p class="help">Give someone access (for example a free trial for one person, or a buyer who lost their code), look up a customer by email (access, last login, school licence, emails sent), email them a new code, or switch an account off.</p>
+<label>Email<input id="email" type="email"></label>
+<label>Days of access (for Grant)<input id="days" type="number" value="365" min="1"></label>
+<label>Note (for Grant)<input id="note" placeholder="e.g. lost code, free trial"></label>
+<button data-a="grant" type="button">Grant access and make a code</button>
+<button data-a="lookup" type="button">Look up</button>
+<button data-a="newcode" type="button">Email them a new code</button>
+<button data-a="block" data-b="1" type="button">Switch off</button>
+<button data-a="block" data-b="0" type="button">Switch back on</button>
+<button data-a="signups" type="button">Recent sign-ups</button>
+<button data-a="problems" type="button">Recent problems</button>
+<pre id="out" aria-live="polite"></pre>
+</section>
+
+<section id="tab-settings" hidden>
+<button id="load" type="button">Load current settings</button> <span id="smsg" class="msg" role="status"></span>
+<form id="sform" hidden>
+<div class="card"><h2>Free trial code</h2>
+<p class="help">One code you can share (in a teacher group, on social media, in an email). People type their own email and this code on the Log in page. Each email can have one trial. They are emailed their own login code, and in the last 3 days a reminder with the buy link. When it ends they see a "Get a year's access" button.</p>
+<label class="sw"><input type="checkbox" name="trialOn"> Free trial switched on</label>
+<label>Trial code<input name="trialCode" placeholder="e.g. TRYFREE14"><span class="help">Letters, numbers and dashes. Change it any time: the old code stops working.</span></label>
+<label>Days of free access<input name="trialDays" type="number" min="1" max="60"></label>
+<label>Most new trials a day<input name="trialCap" type="number" min="1" max="1000"><span class="help">A safety limit. You get an alert email if it's reached.</span></label>
+</div>
+<div class="card"><h2>Notice bar</h2>
+<p class="help">A short message in a dark bar at the top of every page, for example "Exam season offer" or "Site maintenance on Sunday evening".</p>
+<label class="sw"><input type="checkbox" name="noticeOn"> Show the notice</label>
+<label>Notice text<textarea name="notice" maxlength="300"></textarea></label>
+</div>
+<div class="card"><h2>Price and buy link</h2>
+<p class="help"><b>Important:</b> the price people pay is set in Stripe, not here. To change the price, first make a new Stripe Payment Link at the new price (with the same "after payment" redirect), then paste it here and change the price text to match.</p>
+<label>Price shown on the site<input name="price" placeholder="£19.99"></label>
+<label>Stripe buy link (individual)<input name="buyUrl" placeholder="https://buy.stripe.com/..."></label>
+<label class="sw"><input type="checkbox" name="launchOn"> Show "launch price until a date"</label>
+<label>Launch price ends on<input name="launchEnds" type="date"></label>
+<label>Price after the launch ends<input name="launchThen" placeholder="£24.99"></label>
+</div>
+<div class="card"><h2>School licence</h2>
+<label class="sw"><input type="checkbox" name="showSchools"> Sell school licences on the site</label>
+<label>School price shown<input name="schoolPrice" placeholder="£99"></label>
+<label>Stripe school link<input name="schoolUrl" placeholder="https://buy.stripe.com/..."></label>
+<p class="help">A licence always gives 30 student codes plus a teacher code. Any payment of £50 or more counts as a school licence.</p>
+</div>
+<div class="card"><h2>Home page sections</h2>
+<label class="sw"><input type="checkbox" name="showSample"> Free sample sign-up box</label>
+<label class="sw"><input type="checkbox" name="showCountdown"> Exam countdown and revision plan</label>
+</div>
+<button class="save" type="submit">Save settings</button> <span id="smsg2" class="msg" role="status"></span>
+<p class="help" id="supd"></p>
+</form>
+</section>
+
+<section id="tab-stats" hidden>
+<button id="loadstats" type="button">Load stats</button>
+<div id="stats"></div>
+</section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
