@@ -727,3 +727,10 @@ async function handle(request, env, params, origin) {
     return json({error: 'Server error. Please try again.'}, 500);
   }
 }
+
+// Used by functions/dl to check membership before handing out a download.
+export async function memberFor(request, rawEnv) {
+  const secret = rawEnv.SESSION_SECRET && rawEnv.SESSION_SECRET.length >= 32 && rawEnv.SESSION_SECRET !== rawEnv.STRIPE_SECRET_KEY ? rawEnv.SESSION_SECRET : '';
+  if (!rawEnv.MEMBERS || !secret) return null;
+  return currentUser(request, {...rawEnv, raw: rawEnv.MEMBERS, SESSION_SECRET: secret});
+}

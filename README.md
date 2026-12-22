@@ -67,3 +67,7 @@ Launch `_routes.json`:
   "exclude": ["/", "/index.html", "/app.js", "/live.js", "/style.css", "/book.css", "/fonts.css", "/admin", "/admin.html", "/admin.js", "/terms", "/terms.html", "/privacy", "/privacy.html", "/robots.txt", "/fonts/*", "/data/*"]
 }
 ```
+
+## Members-only downloads
+
+Files go in `public/dl/` named `<paper>-t<n>-<knowledge-organiser|revision-tasks|slides>.<pdf|docx|pptx>` (paper = philosophy, ethics or dct; n = 1 to 4). Every `/dl/` request runs through `functions/dl/[[path]].js` first: a logged-in member gets the file, anyone else gets a "Members only" page, so a shared link does not work. Keep `/dl/*` out of the `exclude` list in `_routes.json`.
