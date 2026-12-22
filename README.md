@@ -50,3 +50,20 @@ Then copy `public/data/*.json` and `paid/*.json` here. `public/live.js` must say
 ## Local test
 Run `npx wrangler pages dev public --kv MEMBERS` with a `.dev.vars` file holding the variables above.
 For a fake Stripe, set `STRIPE_API` to a mock that returns `{payment_status: "paid", amount_total, customer_details: {email}}`.
+
+## Development lock (on by default)
+
+While the site is being built, `functions/_middleware.js` shows a "coming soon" page (noindex) for every path, data file and API route, including `/api/claim`, so nothing can be read or bought. `public/_routes.json` sends every path through functions so the lock covers static files too, and `public/robots.txt` blocks search engines.
+
+- To look round the real site yourself: in Cloudflare add a secret `PREVIEW_KEY` (16+ random characters), then visit `https://<site>/?preview=<PREVIEW_KEY>` once. A cookie lets you in for 30 days.
+- At launch: add the variable `SITE_OPEN` = `1`, put back the launch `_routes.json` below (it keeps static files off functions), change robots.txt to allow crawling, and redeploy.
+
+Launch `_routes.json`:
+
+```json
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/", "/index.html", "/app.js", "/live.js", "/style.css", "/book.css", "/fonts.css", "/admin", "/admin.html", "/admin.js", "/terms", "/terms.html", "/privacy", "/privacy.html", "/robots.txt", "/fonts/*", "/data/*"]
+}
+```
