@@ -1,4 +1,4 @@
-// Guide to A-Level RS (OCR): membership API (Cloudflare Pages Functions), adapted from the Eduqas site.
+// Guide to A-Level RS: membership API (Cloudflare Pages Functions), adapted from the Eduqas site.
 // Paid content is bundled here, never served as a static file.
 //
 // Bindings and settings (Cloudflare dashboard > Pages project > Settings):

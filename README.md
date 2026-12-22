@@ -1,4 +1,4 @@
-# Guide to A-Level RS (OCR): paid revision website
+# Guide to A-Level RS: paid revision website
 
 Cloudflare Pages site with Pages Functions for paid access. Same set-up as the Eduqas site (Guide to Success RS).
 
@@ -33,7 +33,7 @@ Then copy `public/data/*.json` and `paid/*.json` here. `public/live.js` must say
    - `SITE_URL`: `https://guide-to-a-level-rs.pages.dev` (or your own domain).
    - `ACCESS_DAYS`: `365`.
    - Optional, for emailed codes: `BREVO_API_KEY` (secret) and `MAIL_FROM` (same as the Eduqas site).
-4. **Stripe**: make two Payment Links for a new product "Guide to A-Level RS (OCR)":
+4. **Stripe**: make two Payment Links for a new product named "Guide to A-Level RS: 12 months' access" (description: "For OCR A Level Religious Studies (H573). Not affiliated with or endorsed by OCR (Cambridge OCR)."):
    - £19.99 one-off. School licence: £99 one-off.
    - For both: collect email. After payment, redirect to `https://guide-to-a-level-rs.pages.dev/api/claim?session_id={CHECKOUT_SESSION_ID}`.
    - Require agreement to the terms, linked to `/terms.html`.

@@ -99,7 +99,7 @@ const lockBox = what => `<div class="lock"><h3>${esc(what)} is for members</h3><
 const debs = (sub, p) => p ? (p.items || paid(sub, p.id) || []) : [];
 const head = (title, text, c = NAVY, crumbs = '') => `<section class="phead" style="--c:${c}"><p class="crumbs"><a href="#">Home</a>${crumbs}</p><h1>${title}</h1>${text ? `<p>${text}</p>` : ''}</section>`;
 const subPills = () => `<div class="filter" role="group" aria-label="Subject">${[['all', 'All papers'], ...SUBJECTS.filter(s => D[s.id]).map(s => [s.id, s.short])].map(([v, l]) => `<button class="pill" data-sub="${v}" aria-pressed="${state.sub === v}">${l}</button>`).join('')}</div>`;
-const foot = () => `<p class="foot">© 2026 Sarfraz Hussain · An independent revision resource for OCR A level Religious Studies. Not affiliated with or endorsed by OCR. OCR is a trade mark of its owner and is used here only to describe the course this guide covers${LIVE ? ' · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a>' : ''} · Contact: <a href="mailto:guidetosuccessrs@gmail.com">guidetosuccessrs@gmail.com</a></p>`;
+const foot = () => `<p class="foot">© 2026 Sarfraz Hussain · An independent revision resource for OCR A level Religious Studies. Not affiliated with or endorsed by OCR (Cambridge OCR). OCR is a trade mark of its owner and is used here only to describe the course this guide covers${LIVE ? ' · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a>' : ''} · Contact: <a href="mailto:guidetosuccessrs@gmail.com">guidetosuccessrs@gmail.com</a></p>`;
 
 /* ---------- tell the site owner about problems (hosted site only; at most 3 reports per page load) ---------- */
 let PROBS = 0;
@@ -334,7 +334,7 @@ const TOUR = [
   ['tour-topic', 'Every topic in full', 'Clear notes for every OCR topic, with key terms, scholars, quotes and exam tips.'],
   ['tour-quiz', 'Auto-marked quizzes', 'Instant feedback on key terms, quotations and facts for every theme.'],
   ['tour-essay', 'Essay builder', 'Plan a 40-mark essay paragraph by paragraph with a checklist.'],
-  ['tour-exam', 'Timed exam mode', 'Real OCR timings for AS and A level, with a self-marking guide.'],
+  ['tour-exam', 'Timed exam mode', 'The same timings as the real AS and A level exams, with a self-marking guide.'],
   ['tour-cards', 'Smart flashcards', 'Spaced repetition brings back the cards you find hardest.']
 ];
 const tourBox = () => `<section class="band" style="padding-bottom:0"><div class="wrap"><h2 class="sec-h">What's inside</h2><p class="sec-p">A look at the tools you get. Swipe or scroll for more.</p>
@@ -344,9 +344,9 @@ const tourBox = () => `<section class="band" style="padding-bottom:0"><div class
 const FAQ = [
   ['What is free?', 'Every topic’s spec check, nutshell and key terms, a retrieval quiz for every theme, the glossary, the exam countdown, the question of the day, streaks, the essay builder and timed essay practice.'],
   ['What do members get?', 'Full notes for every topic, knowledge organisers, debate maps, indicative plans, model essays, the synoptic map, smart flashcards with spaced repetition, and the essay marker.'],
-  ['Which course is it for?', 'OCR A level Religious Studies (H573) and AS (H173): Paper 1 Philosophy of religion, Paper 2 Religion and ethics, and Paper 3 Developments in Christian thought. It is an independent resource, not endorsed by OCR.'],
+  ['Which course is it for?', 'OCR A level Religious Studies (H573) and AS (H173): Paper 1 Philosophy of religion, Paper 2 Religion and ethics, and Paper 3 Developments in Christian thought. It is an independent resource, not affiliated with or endorsed by OCR (Cambridge OCR).'],
   ['How is OCR different from other boards?', 'Each OCR question is a single essay, worth 40 marks at A level and 30 at AS, with one level for knowledge (AO1) and a separate level for evaluation (AO2). Evaluation carries more of the marks (24 of 40 at A level), so every topic here leads with the debates and how to judge them.'],
-  ['Are the questions real OCR questions?', 'No. Every question, plan and quiz is newly written in the OCR style. Use your school\'s copies of past papers alongside it.'],
+  ['Are the questions real OCR questions?', 'No. Every question, plan and quiz is newly written to match the exam format. Use your school\'s copies of past papers alongside it.'],
   ['Is it finished?', 'Every topic on all three papers now has full notes. Model essays are being written, and every quotation is being checked against its source before launch.'],
   ['Is my progress saved?', 'Your quiz scores, flashcards, essay drafts, tracker ratings, streaks and badges are saved in this browser on this device.'],
   ['Credits', 'Fonts: Fraunces (The Fraunces Project Authors) and Atkinson Hyperlegible (Braille Institute of America), SIL Open Font Licence 1.1 (licences in the fonts folder). Bible quotations: World English Bible (public domain). Census figures: Office for National Statistics, Open Government Licence v3.0.'],
@@ -364,7 +364,7 @@ function freeBox() {
 }
 // Free sample PDF for an email (home page, visitors). The marketing tick box is optional and starts unticked.
 const sampleBox = () => `<section class="band samplebox" id="freesample"><div class="wrap sampin"><div><p class="freetag">Free download</p><h2 class="sec-h">Get the free 22-page sample</h2>
-    <p class="sec-p">Two full topics from the OCR guide, with their knowledge organisers and revision tasks. Enter your email and we will send you the PDF.</p></div>
+    <p class="sec-p">Two full topics from this guide, with their knowledge organisers and revision tasks. Enter your email and we will send you the PDF.</p></div>
     <form id="sample-form" class="sampf" novalidate><label class="field"><span>Your email</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
     <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <label class="consent"><input type="checkbox" name="consent"> <span>Yes, email me revision tips, exam reminders and news about Guide to A-Level RS. I can unsubscribe at any time. <i>(Optional: you get the sample either way.)</i></span></label>
@@ -372,9 +372,9 @@ const sampleBox = () => `<section class="band samplebox" id="freesample"><div cl
     <p class="small">See our <a href="/privacy.html">privacy notice</a> for how we use your email.</p></form></div></section>`;
 // Who the site is for: students and teachers.
 function audienceBox() {
-  return `<section class="band" style="padding-bottom:0"><div class="wrap"><h2 class="sec-h">Built for the OCR essay</h2><div class="aud">
+  return `<section class="band" style="padding-bottom:0"><div class="wrap"><h2 class="sec-h">Built for the 40-mark essay</h2><div class="aud">
     <div class="audc" style="--c:#5a3d9a"><h3>For students</h3><ul><li>Clear notes on every OCR topic, Year 1 and Year 2</li><li>Debate maps that turn each topic into an argued essay</li><li>An essay builder for one continuous 40-mark answer</li><li>Timed essays at OCR timings, then mark yourself</li><li>Quizzes, flashcards and a countdown to your three papers</li></ul><a class="btn small" href="#essay">Start revising</a></div>
-    <div class="audc" style="--c:#0e6f74"><h3>For teachers</h3><ul><li>Original OCR-style questions with indicative plans, never copied from past papers</li><li>A knowledge organiser and retrieval quiz for every theme</li><li>A specification map and tracker students can rate themselves on</li><li>Synoptic links across Philosophy, Ethics and DCT</li></ul><a class="btn small" href="#dct-t1">See a theme</a></div>
+    <div class="audc" style="--c:#0e6f74"><h3>For teachers</h3><ul><li>Original exam-style questions with indicative plans, never copied from past papers</li><li>A knowledge organiser and retrieval quiz for every theme</li><li>A specification map and tracker students can rate themselves on</li><li>Synoptic links across Philosophy, Ethics and DCT</li></ul><a class="btn small" href="#dct-t1">See a theme</a></div>
   </div></div></section>`;
 }
 function viewHome() {
@@ -520,7 +520,7 @@ function viewEssay() {
       ${ao !== 'AO1' ? `<label class="field"><span>Line of argument</span><select data-es="line"><option value="">Choose…</option>${['Agree', 'Disagree', 'Partly agree'].map(o => `<option ${P.line === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>` : ''}
       ${Array.from({length: n}, (_, i) => row(i)).join('')}
       <h3 class="ph2" style="font-size:22px">Step 2: write</h3>
-      <p class="note-sm">The ticks under each paragraph check for the claim, knowledge, evidence, counter and judgement as you type. OCR marks knowledge (AO1) and evaluation (AO2) in the same essay, so every paragraph needs both. The ticks are a guide to structure, not a mark.</p>
+      <p class="note-sm">The ticks under each paragraph check for the claim, knowledge, evidence, counter and judgement as you type. Each essay is marked for knowledge (AO1) and evaluation (AO2), so every paragraph needs both. The ticks are a guide to structure, not a mark.</p>
       ${para('intro', 'Introduction', 'intro')}
       ${Array.from({length: n}, (_, i) => para('p' + i, `Paragraph ${i + 1}<span id="pl-${i}">${((P.rows || [])[i] || {}).point ? ': ' + esc(P.rows[i].point) : ''}</span>`, ao)).join('')}
       ${para('concl', 'Conclusion', 'concl')}
@@ -531,7 +531,7 @@ function viewEssay() {
       ${q.plan ? `<details class="reveal"><summary>Compare with the indicative plan</summary><div class="plan">${q.plan}</div></details>` : lockBox('The indicative plan')}
       ${TH(q.sub, q.theme).parts.some(x => x.kind === 'answers') ? `<p style="margin-top:10px"><a href="#${q.sub}-t${q.theme}-answers">Read the model answers for this theme</a></p>` : ''}</div>`;
   }
-  return `${head('Essay builder', `Plan with scholars and quotes from the guide, write paragraph by paragraph, and check each one against the OCR essay frame. ${SY.on ? 'Drafts are saved to your login.' : 'Drafts save in this browser.'}`)}<div class="pad"><div class="paper">${body}</div></div>${foot()}`;
+  return `${head('Essay builder', `Plan with scholars and quotes from the guide, write paragraph by paragraph, and check each one against our essay frame. ${SY.on ? 'Drafts are saved to your login.' : 'Drafts save in this browser.'}`)}<div class="pad"><div class="paper">${body}</div></div>${foot()}`;
 }
 function esSave(q) { const dr = drafts[q.id]; dr.t = Date.now(); dr.wc = Object.values(dr.text || {}).reduce((a, s) => a + words(s), 0); store.set('essays', drafts); if (!ACT.days[today()] || !ACT.essay) act(a => { a.essay = 1; }); }
 function esChecks() {
@@ -571,7 +571,7 @@ function viewExamMode() {
   const r = state.em;
   if (!r) {
     const hist = store.get('exam-history', []), pre = state.emPre && qById(state.emPre);
-    return `${head('Timed exam', 'Answer under OCR timings, then mark yourself against the indicative plan and the six levels.')}<div class="pad"><div class="paper">
+    return `${head('Timed exam', 'Answer under real exam timings, then mark yourself against the indicative plan and the six levels.')}<div class="pad"><div class="paper">
       <form id="em-setup"><div class="grid2">
         <label class="field"><span>Paper</span><select id="em-paper"><option value="AL" ${pre?.style === 'AL' ? 'selected' : ''}>A level: 40-mark essays, 40 minutes each</option><option value="AS" ${pre?.style === 'AS' ? 'selected' : ''}>AS: 30-mark essays, about 37 minutes each</option></select></label>
         <label class="field"><span>Subject</span><select id="em-sub">${SUBJECTS.filter(s => D[s.id]).map(s => `<option value="${s.id}" ${pre?.sub === s.id ? 'selected' : ''}>${s.paper}: ${s.name}</option>`).join('')}</select></label>
@@ -1125,7 +1125,7 @@ function quickCheck(txt) {
   const judge = (txt.match(/\b(therefore|so|thus|this shows|more convincing|less convincing|stronger|weaker|outweigh|ultimately|i would argue|on balance|however)\b/gi) || []).length;
   const names = new Set(Object.values(D).flatMap(d => d.scholars.map(s => s.name.split(' ').pop())).filter(n => new RegExp('\\b' + n + '\\b').test(txt)));
   const tips = [];
-  if (w < 700) tips.push(`It is ${w} words. Top-level OCR essays in 40 minutes are usually 800 to 1,000.`);
+  if (w < 700) tips.push(`It is ${w} words. Top-level essays written in 40 minutes are usually 800 to 1,000.`);
   if (judge < 6) tips.push('Add more evaluative language: weigh each argument and say which is stronger and why.');
   if (names.size < 3) tips.push('Bring in more named scholars to support and challenge your line.');
   if (paras < 5) tips.push('Use an introduction, four argued paragraphs and a conclusion.');
