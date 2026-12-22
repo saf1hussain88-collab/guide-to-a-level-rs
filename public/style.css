@@ -61,7 +61,7 @@ main{padding:0 0 60px;outline:none}
 .hero .kick{font:700 15px 'Atkinson Hyperlegible',sans-serif;opacity:.8;margin:0}
 .hero svg{width:100%;max-width:420px;justify-self:center}
 .stripes{display:flex;height:12px;margin:0}.stripes i{flex:1}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:260px;order:-1}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--coral);color:#15171c;font:700 15px 'Atkinson Hyperlegible',sans-serif;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn.small{min-height:36px;padding:0 14px;font-size:14px}
@@ -290,7 +290,7 @@ mark{background:#fff1a8;color:inherit;padding:0 1px}
 .offend{font-size:13px;font-weight:600;opacity:.85}
 @media (max-width:800px){.offercard{transform:none}}
 @media (prefers-reduced-motion:reduce){.offercard,.offercard:hover{transform:none;transition:none}}
-@media(max-width:700px){.offercard{order:-1}}
+
 .offthen{font:700 19px 'Atkinson Hyperlegible',sans-serif;margin-top:-6px}
 .vlinks{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}.vlinks a{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none}.vlinks a:hover{border-color:#c4302b}.vplay{flex:none;width:32px;height:32px;border-radius:50%;background:#c4302b;color:#fff;display:grid;place-items:center;font-size:13px}
 .freebox{background:#e9f7ef;border-bottom:1px solid #c9e9d6}
@@ -435,3 +435,10 @@ blockquote.aonote p{margin:4px 0}
 .ecompare{margin-top:18px}
 .ecompare h4{font:700 18px Fraunces,serif;margin:0 0 8px}
 .etext.essay-full{column-count:1;max-width:72ch;font-size:16px;line-height:1.6}
+
+.choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;max-width:520px}
+.choice{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--coral);color:#15171c;text-decoration:none;min-height:44px}
+.choice b{font:700 18px 'Atkinson Hyperlegible',sans-serif}.choice span{font-size:14px}
+.choice.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.choice:hover,.choice:focus-visible{transform:translateY(-1px)}
+@media(max-width:340px){.choose{grid-template-columns:1fr}}

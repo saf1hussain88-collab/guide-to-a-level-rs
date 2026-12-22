@@ -302,6 +302,7 @@ function toast(msg) {
 }
 function progressBox() {
   const have = new Set(earned()), s = streak(), n = Object.keys(ACT.topics).length;
+  if (!have.size && !s && !n) return ''; // new visitors would only see zeros and padlocks
   const total = Object.values(D).reduce((a, d) => a + d.themes.reduce((b, th) => b + th.topics.length, 0), 0);
   return `<section class="band" id="progress" style="padding-bottom:0"><div class="wrap"><h2 class="sec-h">Your progress</h2><p class="sec-p">${SY.on ? 'Saved to your login, so it follows you onto any device.' : 'Saved in this browser on this device. Members’ progress is saved to their login.'}</p>
     <div class="pstats"><div><b>🔥 ${s}</b><span>day streak</span></div><div><b>${n}<small> / ${total}</small></b><span>topics read</span></div><div><b>${have.size}<small> / ${BADGES.length}</small></b><span>badges</span></div></div>
@@ -381,12 +382,11 @@ function viewHome() {
   const visitor = LIVE && !ME.member;
   const stripes = Object.values(D).flatMap(d => d.themes.map(t => `<i style="background:${t.colour}"></i>`)).join('');
   const jump = `<label class="jump"><span>Go straight to a theme</span><select id="jump" aria-label="Go straight to a theme"><option value="">Choose a theme…</option>${Object.values(D).map(d => `<optgroup label="${esc(SUB(d.id).paper + ': ' + SUB(d.id).name)}">${d.themes.map(th => `<option value="${d.id}-t${th.n}">${esc(SUB(d.id).short)} Theme ${th.n}: ${esc(th.title)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
-  return `<section class="quick"><div class="quickin">${visitor ? '<button class="btn freebtn" type="button" data-scroll="freebox"><span aria-hidden="true">👀</span> Browse for free</button>' : ''}${jump}</div></section>
-  <section class="band hero"><div><p class="kick">A level Religious Studies · OCR H573 and AS H173 · For students and teachers</p>
-    <h1>Philosophy, ethics and Christian thought, topic by topic</h1>
-    <p>Every topic on all three OCR papers, badged Year 1 or Year 2, written for the one-essay, 40-mark question. Read the notes, map the debates, then build and time your essays.</p>
-    <div class="btns"><a class="btn" href="#essay">Build an essay</a><a class="btn ghost" href="#exam-mode">Try a timed essay</a></div></div>${offerCard() || SCALES}</section>
-  <div class="stripes">${stripes}</div>${audienceBox()}${visitor ? freeBox() : ''}${visitor && ME.mail && !ME.hide?.sample ? sampleBox() : ''}${ME.hide?.countdown ? '' : countdownBox()}${qotdBox()}${miniBox()}${progressBox()}
+  return `<section class="band hero"><div><p class="kick">For OCR A level Religious Studies (H573) and AS (H173)</p>
+    <h1>Feel ready for your A level RS exams</h1>
+    <p>Clear notes, essay practice and quizzes for all 30 topics across Philosophy, Ethics and Developments in Christian thought.</p>
+    <div class="choose"><a class="choice" href="#philosophy-1a"><b>I’m a student</b><span>Try a free topic</span></a><a class="choice alt" href="#dct-t1"><b>I’m a teacher</b><span>See a sample theme</span></a></div></div>${offerCard() || SCALES}</section>
+  <div class="stripes">${stripes}</div>${miniBox()}<section class="quick"><div class="quickin">${jump}</div></section>${audienceBox()}${visitor ? freeBox() : ''}${visitor && ME.mail && !ME.hide?.sample ? sampleBox() : ''}${ME.hide?.countdown ? '' : countdownBox()}${qotdBox()}${progressBox()}
   <section class="band"><div class="wrap"><h2 class="sec-h">Practise for the exam</h2><p class="sec-p">Every OCR mark comes from essays, so most of these tools build essay skills.</p>
     <div class="tools">${TOOLS.slice(0, 6).map(t => `<a class="tool" href="#${t.id}">${ICON[t.icon]}<b>${t.name}</b><span>${t.text}</span></a>`).join('')}</div></div></section>
   ${SUBJECTS.filter(s => D[s.id]).map(s => `<section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec-h">${esc(s.paper)}: ${esc(s.name)}</h2><p class="sec-p">Year 1 topics (also on the AS) come first, then Year 2. The bar under each theme shows your own ratings.</p>${themeCards(D[s.id])}</div></section>`).join('')}
