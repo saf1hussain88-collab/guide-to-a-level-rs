@@ -99,7 +99,7 @@ const lockBox = what => `<div class="lock"><h3>${esc(what)} is for members</h3><
 const debs = (sub, p) => p ? (p.items || paid(sub, p.id) || []) : [];
 const head = (title, text, c = NAVY, crumbs = '') => `<section class="phead" style="--c:${c}"><p class="crumbs"><a href="#">Home</a>${crumbs}</p><h1>${title}</h1>${text ? `<p>${text}</p>` : ''}</section>`;
 const subPills = () => `<div class="filter" role="group" aria-label="Subject">${[['all', 'All papers'], ...SUBJECTS.filter(s => D[s.id]).map(s => [s.id, s.short])].map(([v, l]) => `<button class="pill" data-sub="${v}" aria-pressed="${state.sub === v}">${l}</button>`).join('')}</div>`;
-const foot = () => { const home = location.hash.length < 2; return `<p class="foot">© 2026 Sarfraz Hussain · An independent revision resource for OCR A level Religious Studies${home ? '. Not affiliated with or endorsed by OCR (Cambridge OCR). OCR is a trade mark of its owner and is used here only to describe the course this guide covers' : ''}${LIVE ? ' · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a>' + (home ? ' · <a href="/terms.html#disclaimer">Disclaimer</a>' : '') : ''} · Contact: <a href="mailto:guidetosuccessrs@gmail.com">guidetosuccessrs@gmail.com</a></p>`; };
+const foot = () => { const home = location.hash.length < 2; return `<p class="foot">© 2026 Irem Hussain · An independent revision resource for OCR A level Religious Studies${home ? '. Not affiliated with or endorsed by OCR (Cambridge OCR). OCR is a trade mark of its owner and is used here only to describe the course this guide covers' : ''}${LIVE ? ' · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a>' + (home ? ' · <a href="/terms.html#disclaimer">Disclaimer</a>' : '') : ''} · Contact: <a href="mailto:guidetosuccessrs@gmail.com">guidetosuccessrs@gmail.com</a></p>`; };
 
 /* ---------- tell the site owner about problems (hosted site only; at most 3 reports per page load) ---------- */
 let PROBS = 0;
@@ -351,7 +351,7 @@ const FAQ = [
   ['Is it finished?', 'Every topic on all three papers now has full notes. Model essays are being written, and every quotation is being checked against its source before launch.'],
   ['Is my progress saved?', 'Your quiz scores, flashcards, essay drafts, tracker ratings, streaks and badges are saved in this browser on this device.'],
   ['Credits', 'Fonts: Fraunces (The Fraunces Project Authors) and Atkinson Hyperlegible (Braille Institute of America), SIL Open Font Licence 1.1 (licences in the fonts folder). Bible quotations: World English Bible (public domain). Census figures: Office for National Statistics, Open Government Licence v3.0.'],
-  ['Who writes it?', 'Sarfraz Hussain, who also writes Guide to Success RS for Eduqas. Contact: guidetosuccessrs@gmail.com']
+  ['Who writes it?', 'Irem Hussain, who also writes Guide to Success RS for Eduqas. Contact: guidetosuccessrs@gmail.com']
 ];
 const faqBox = () => `<section class="band" id="faq"><div class="wrap"><h2 class="sec-h">Questions and answers</h2><div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace('guidetosuccessrs@gmail.com', '<a href="mailto:guidetosuccessrs@gmail.com">guidetosuccessrs@gmail.com</a>').replace('the terms', '<a href="/terms.html">the terms</a>')}</p></details>`).join('')}</div></div></section>`;
 

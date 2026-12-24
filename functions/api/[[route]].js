@@ -383,7 +383,7 @@ async function resend(request, env) {
 }
 
 // Free sample sign-up (home page form). Everyone who signs up gets the free sample PDF.
-// Only people who tick the marketing box are added to the Brevo mailing list, and Sarfraz gets an email about each of them.
+// Only people who tick the marketing box are added to the Brevo mailing list, and the owner gets an email about each of them.
 const OWNER = 'hussainsarfraz@yahoo.co.uk'; // where alerts go (private)
 const CONTACT = 'guidetosuccessrs@gmail.com'; // public contact address and Reply-To
 // Tell the owner about every new member: an email, plus a list on the admin page (in case email doesn't arrive).
